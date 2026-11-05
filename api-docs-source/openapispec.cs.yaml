@@ -6050,8 +6050,6 @@ servers:
   - url: https://api.homecredit.cz
 components:
   schemas:
-    Precheck: {}
-    MultiPrecheck: {}
     ApplicationRequest:
       type: object
       required:
@@ -6983,15 +6981,6 @@ components:
         installment:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  example: 221900
-                  description: Částka v menších jednotkách (250000 představuje 2500 CZK/EUR) [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: měsíční splátka
         numberOfInstallments:
           type: number
@@ -7062,15 +7051,6 @@ components:
         paidBack:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  example: 1331400
-                  description: Částka v menších jednotkách (250000 představuje 2500 CZK/EUR) [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: Celková částka zaplacená zákazníkem
         rpsn:
           type: number
@@ -7089,40 +7069,14 @@ components:
         minimum:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  description: Částka v menších jednotkách [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: Nejnižší výše zálohy, např. 0 (0 CZK/EUR)
         maximum:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  example: 250000
-                  description: Částka v menších jednotkách (250000 představuje 2500 CZK/EUR) [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: Maximální výše zálohy, např. 2500 (2 500 CZK/EUR)
         step:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  example: 50000
-                  description: Částka v menších jednotkách (50000 představuje 500 CZK/EUR) [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: "Velikost jednoho kroku mezi nejnižší a nejvyšší částkou zálohy,
             např. 500 (500 CZK/EUR). Dostupné zálohy mohou být (min. 0, max.
             2500): 0, 500, 1000, 1500, 2000, 2500"
@@ -7135,8 +7089,7 @@ components:
         price:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              description: Celková cena zboží
+          description: Celková cena zboží
         productSetCodes:
           type: array
           example:
@@ -7212,13 +7165,11 @@ components:
         downPayment:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              description: Výše zálohy (výchozí hodnota je 0)
+          description: Výše zálohy (výchozí hodnota je 0)
         price:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              description: Celková cena zboží
+          description: Celková cena zboží
         productSetCodes:
           type: array
           example:
@@ -7236,31 +7187,6 @@ components:
           items:
             $ref: "#/components/schemas/CalculatedInstallmentPrograms"
       title: InstallmentProgramsOffersResponseV3
-    InstallmentProgramsRequest:
-      type: object
-      required:
-        - productCode
-        - price
-      properties:
-        productCode:
-          type: string
-          example: COCONL06
-          description: Kód produktu, označuje předchozí výsledek výpočtu
-        price:
-          $ref: "#/components/schemas/AmountOld"
-        downPayment:
-          allOf:
-            - $ref: "#/components/schemas/AmountOld"
-            - type: object
-              required:
-                - amount
-              properties:
-                amount:
-                  type: number
-                  description: Částka v menších jednotkách [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
-          description: Výše zálohy (výchozí hodnota je 0, částka by měla být zaokrouhlena
-            na stovky)
     InstallmentProgramsOffersRequest:
       type: object
       required:
@@ -7277,14 +7203,6 @@ components:
         downPayment:
           allOf:
             - $ref: "#/components/schemas/AmountOld"
-            - type: object
-              required:
-                - amount
-              properties:
-                amount:
-                  type: number
-                  description: Částka v menších jednotkách [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: Výše zálohy (výchozí hodnota je 0, částka by měla být zaokrouhlena
             na stovky)
         customerTypes:
@@ -7443,17 +7361,3 @@ components:
           type: string
           example: bearer
           description: typ tokenu. Vždy "držitel“.
-    Login_partner: {}
-    Create_application: {}
-    Mark_order_as_shipped: {}
-    Mark_order_as_delivered: {}
-    Cancel_application: {}
-    Get_application_detail: {}
-    API_status_check: {}
-    Multi_precheck_result: {}
-    Multi_precheck_result_notification: {}
-    Installment_programs_offers: {}
-    Installment_programs: {}
-    Installment_programs_down_payments: {}
-    API_health_check: {}
-    Application_notification: {}

@@ -6350,8 +6350,6 @@ servers:
   - url: https://api.homecredit.cz
 components:
   schemas:
-    Precheck: {}
-    MultiPrecheck: {}
     ApplicationRequest:
       type: object
       required:
@@ -7280,15 +7278,6 @@ components:
         installment:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  example: 221900
-                  description: Amount in minor units (250000 represents 2500 CZK/EUR) [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: monthly installment amount
         numberOfInstallments:
           type: number
@@ -7359,15 +7348,6 @@ components:
         paidBack:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  example: 1331400
-                  description: Amount in minor units (250000 represents 2500 CZK/EUR) [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: Total amount paid by customer
         rpsn:
           type: number
@@ -7386,40 +7366,14 @@ components:
         minimum:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  description: Amount in minor units [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: The lowest down payment amount, e.g. 0 (0 CZK/EUR)
         maximum:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  example: 250000
-                  description: Amount in minor units (250000 represents 2500 CZK/EUR) [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: Maximum down payment amount, e.g. 2500 (2 500 CZK/EUR)
         step:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              required:
-                - value
-              properties:
-                value:
-                  type: number
-                  example: 50000
-                  description: Amount in minor units (50000 represents 500 CZK/EUR) [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: "Size of one step between the lowest and maximum down payment
             amounts, e.g. 500 (500 CZK/EUR). Available down payments could be
             (min 0, max 2500): 0, 500, 1000, 1500, 2000, 2500"
@@ -7432,8 +7386,7 @@ components:
         price:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              description: Total price of the goods
+          description: Total price of the goods
         productSetCodes:
           type: array
           example:
@@ -7509,13 +7462,11 @@ components:
         downPayment:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              description: Down payment amount (default is 0)
+          description: Down payment amount (default is 0)
         price:
           allOf:
             - $ref: "#/components/schemas/Amount"
-            - type: object
-              description: Total price of the goods
+          description: Total price of the goods
         productSetCodes:
           type: array
           example:
@@ -7533,31 +7484,6 @@ components:
           items:
             $ref: "#/components/schemas/CalculatedInstallmentPrograms"
       title: InstallmentProgramsOffersResponseV3
-    InstallmentProgramsRequest:
-      type: object
-      required:
-        - productCode
-        - price
-      properties:
-        productCode:
-          type: string
-          example: COCONL06
-          description: Product code, this indicates previous calculation result
-        price:
-          $ref: "#/components/schemas/AmountOld"
-        downPayment:
-          allOf:
-            - $ref: "#/components/schemas/AmountOld"
-            - type: object
-              required:
-                - amount
-              properties:
-                amount:
-                  type: number
-                  description: Amount in minor units [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
-          description: Down payment amount (default is 0, amount should be rounded to
-            hundreds)
     InstallmentProgramsOffersRequest:
       type: object
       required:
@@ -7574,14 +7500,6 @@ components:
         downPayment:
           allOf:
             - $ref: "#/components/schemas/AmountOld"
-            - type: object
-              required:
-                - amount
-              properties:
-                amount:
-                  type: number
-                  description: Amount in minor units [ISO
-                    4217](https://en.wikipedia.org/wiki/ISO_4217)
           description: Down payment amount (default is 0, amount should be rounded to
             hundreds)
         customerTypes:
@@ -7741,17 +7659,3 @@ components:
           type: string
           example: bearer
           description: token type. Always "bearer".
-    Login_partner: {}
-    Create_application: {}
-    Mark_order_as_shipped: {}
-    Mark_order_as_delivered: {}
-    Cancel_application: {}
-    Get_application_detail: {}
-    API_status_check: {}
-    Multi_precheck_result: {}
-    Multi_precheck_result_notification: {}
-    Installment_programs_offers: {}
-    Installment_programs: {}
-    Installment_programs_down_payments: {}
-    API_health_check: {}
-    Application_notification: {}
