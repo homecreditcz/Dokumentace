@@ -25,7 +25,7 @@ In API v3 the checksum is calculated from these attributes of `notificationConte
 
 ### Example (API v3)
 - Salesroom: **034342**
-- Hash key: `(u$5a$r3#8t+ug`
+- Hash key: `;qm(?dzpq}x0`
 - String for hashing: `77328b0c-e50f-408e-b9a8-301af0c2748b:CONFIRMED:OBJ-2026-73104:TO_SHIP:0`
 - Format: Hex (uppercase)
 
@@ -52,7 +52,7 @@ In API v3 the checksum is calculated from these attributes of `notificationConte
     "sequenceNumber": 1
   },
   "sentDate": "2026-10-19T21:14:02+02:00",
-  "checksum": "E560793AE29860E87524E338628572DD4FEEB73CEE803502483DFE6C7AB63DA9A4823F997AC31A0BF7618168AF8A362B8917CEAB8AD6A82AC30C484A1A6E16F2"
+  "checksum": "F752B46316B88AF60CDC69E06BD4707948858A4DD140D54BB5AA2A848AE908394C032EE0D8A44159BF14E9664ACEE51D91931E718EC3C572CED79E9E3E01C124"
 }
 ```
 

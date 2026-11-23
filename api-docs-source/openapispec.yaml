@@ -68,7 +68,7 @@ info:
     ![Minimal implementation diagram](/img/sequence_diagram.png)
 
 
-    ![Application/Order state diagram](/img/state_diagram.png)
+    ![Application/Order state diagram (API v3)](/img/state_diagram_v3.png)
 
 
     It is necessary to fill in all attributes marked as 'required' in the request. Filling optional parameters will result in a better application approval rate. Partner should always consider filling as many attributes as possible.

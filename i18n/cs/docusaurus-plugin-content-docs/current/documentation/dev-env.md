@@ -52,15 +52,17 @@ Prostředí, na kterém jsou k dispozici data podobná produkčním a na kterém
 
   > ***apiKey*** pro kalkulačku splátek
   > - CZ: `test_calculator_034342techNew`
+  > - SK: `test_calculator_034342techNew`
 
-  > odkaz pro kalkulačku: [KALKULAČKA](https://hc-calc-standalone.cz00t3.hccs.cz/index.html?productSetCode=HNONL1072&price=1000000&downPayment=0&apiKey=test_calculator_034342techNew&fixDownPayment=false)
+  > odkaz pro kalkulačku: [KALKULAČKA CZ](https://hc-calc-standalone.cz00t3.hccs.cz/index.html?productSetCode=HNONL1072&price=1000000&downPayment=0&apiKey=test_calculator_034342techNew&fixDownPayment=false), [KALKULAČKA SK](https://hc-calc-standalone.sk00t3.hccs.cz/index.html?productSetCode=COCHCONL&price=1000000&downPayment=0&apiKey=test_calculator_034342techNew&fixDownPayment=false)
 
   > tajný klíč pro hashování [zpětné komunikace na e-shop](./communication-security):
-  > - CZ: `(u$5a$r3#8t+ug`
+  > - CZ: `;qm(?dzpq}x0`
+  > - SK: `&49k(?5&pm(qz[`
 
   > dostupné produktové sady:
-  > - `HCONL1072` – defaultní
-  > - `MIXONLZDA`
+  > - CZ: `HCONL1072` – defaultní, `MIXONLZDA`
+  > - SK: `COCHCONO` – defaultní, `COCMIXZD`
 
 ## Kalkulačka splátek
 

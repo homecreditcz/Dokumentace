@@ -52,15 +52,17 @@ B) Sale **with down payment** (store ID **024243**)
 
   > ***apiKey*** for the installment calculator
   > - CZ: `test_calculator_034342techNew`
+  > - SK: `test_calculator_034342techNew`
 
-  > calculator link: [CALCULATOR](https://hc-calc-standalone.cz00t3.hccs.cz/index.html?productSetCode=HNONL1072&price=1000000&downPayment=0&apiKey=test_calculator_034342techNew&fixDownPayment=false)
+  > calculator link: [CALCULATOR CZ](https://hc-calc-standalone.cz00t3.hccs.cz/index.html?productSetCode=HNONL1072&price=1000000&downPayment=0&apiKey=test_calculator_034342techNew&fixDownPayment=false), [CALCULATOR SK](https://hc-calc-standalone.sk00t3.hccs.cz/index.html?productSetCode=COCHCONL&price=1000000&downPayment=0&apiKey=test_calculator_034342techNew&fixDownPayment=false)
 
   > secret key for hashing [back communication to the e-shop](./communication-security):
-  > - CZ: `(u$5a$r3#8t+ug`
+  > - CZ: `;qm(?dzpq}x0`
+  > - SK: `&49k(?5&pm(qz[`
 
   > available product sets:
-  > - `HCONL1072` – default
-  > - `MIXONLZDA`
+  > - CZ: `HCONL1072` – default, `MIXONLZDA`
+  > - SK: `COCHCONO` – default, `COCMIXZD`
 
 ## Payment calculator
 

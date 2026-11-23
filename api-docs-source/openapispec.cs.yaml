@@ -45,11 +45,11 @@ info:
     4. [Oznámení o žádosti](./application-notification)
     - Tento koncový bod musí být na vaší straně zpřístupněn, aby vám backend HC mohl asynchronně oznamovat důležité změny týkající se konkrétních žádostí.
     5. [Označit položky objednávky jako odeslané/doručené](./mark-order-as-shipped)
-    - Home Credit nezačne proces finanční kompenzace, dokud není `objednávka` označena jako `ODESLÁNA` nebo `DORUČENA` .
+    - Home Credit nezačne proces finanční kompenzace, dokud není `objednávka` označena jako `SHIPPED` nebo `DELIVERED` .
 
     ![Minimální implementační diagram](/img/sequence_diagram.png)
 
-    ![Diagram stavu aplikace/objednávky](/img/state_diagram.png)
+    ![Diagram stavů žádosti/objednávky (API v3)](/img/state_diagram_v3.png)
 
     Je nutné vyplnit všechny atributy označené jako "povinné" v žádosti. Vyplnění volitelných parametrů povede k lepší míře schválení žádosti. Partner by měl vždy zvážit vyplnění co největšího počtu atributů.
 
@@ -779,14 +779,14 @@ info:
     | `PROCESSING` | `PROCESSING_REVIEW` | `VERIFICATION` |
     | `PROCESSING` | `PROCESSING_ALT_OFFER` | `ALTERNATIVE` |
     | `PROCESSING` | `PROCESSING_SIGNED` | `APPROVED` |
-    | `PŘIPRAVENO` | `PŘIPRAVENO_K_ODESLÁNÍ` | `POTVRZENO` + objednávka `K_ODESLÁNÍ` |
-    | `PŘIPRAVENO` | `PŘIPRAVENO_ODESLÁNO` | `POTVRZENO` + objednávka `ODESLÁNO` |
-    | `PŘIPRAVENO` | `PŘIPRAVENO_DODÁVÁNO` | `POTVRZENO` + objednávka `KONTROLA_DODÁVKY` |
-    | `PŘIPRAVENO` | `PŘIPRAVENO_DORUČENO` | `POTVRZENO` + objednávka `DORUČENO` |
-    | `PŘIPRAVENO` | `PŘIPRAVENO_ZAPLACENO` | `POTVRZENO` + objednávka `ZAPLACENO` |
-    | `ZAMÍTNUTO` | `ZAMÍTNUTO` | `ZAMÍTNUTO` |
-    | `ZRUŠENO` | `ZRUŠENO_NEZAPLACENO` | `ZRUŠENO` + objednávka `ZRUŠENO` |
-    | `ZRUŠENO` | `ZRUŠENO_VRÁCENO` | `ZRUŠENO` + objednávka `UKONČENO` |
+    | `READY` | `READY_TO_SHIP` | `CONFIRMED` + objednávka `TO_SHIP` |
+    | `READY` | `READY_SHIPPED` | `CONFIRMED` + objednávka `SHIPPED` |
+    | `READY` | `READY_DELIVERING` | `CONFIRMED` + objednávka `CHECKING_DELIVERY` |
+    | `READY` | `READY_DELIVERED` | `CONFIRMED` + objednávka `DELIVERED` |
+    | `READY` | `READY_PAID` | `CONFIRMED` + objednávka `PAID` |
+    | `REJECTED` | `REJECTED` | `REJECTED` |
+    | `CANCELLED` | `CANCELLED_NOT_PAID` | `CANCELLED` + objednávka `CANCELLED` |
+    | `CANCELLED` | `CANCELLED_RETURNED` | `CANCELLED` + objednávka `TERMINATED` |
 
     **DŮLEŽITÉ:** Ve verzi v3 je stav objednávky oddělen od stavu aplikace. Pro úplné informace použijte koncový bod `GET /financing/v3/applications/{applicationId}`.
 
