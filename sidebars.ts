@@ -32,6 +32,7 @@ const sidebars: SidebarsConfig = {
       label: 'Widgets',
       items: [
         'documentation/widgets/install',
+        'documentation/widgets/release-notes',
         'documentation/widgets/MigrationTov10',
       ],
     },
