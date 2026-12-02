@@ -1,5 +1,7 @@
 # Home Credit online kalkulačka
 
+Návod platí pro aktuální verzi kalkulačky **v0.16**. Přehled změn najdete na stránce [Verze kalkulačky](./release-notes).
+
 > Tuto variantu kalkulačky mohou využít pouze vázaní partneři. Pro nevázané partnery ("tipaře") slouží standalone varianta kalkulačky - více info např. [zde](/docs/documentation/dev-env#3-home-creditem-vystavená-externí-kalkulačka-splátek)
 
 Kalkulačka (jejíž kód běží v prohlížeči zákazníka) potřebuje získat data o možných splátkách. Pomocí HTTP GET volá příslušné API endpointy Home Creditu. Tyto požadavky musí obsahovat HTTP hlavičku s odpovídajícím API klíčem.

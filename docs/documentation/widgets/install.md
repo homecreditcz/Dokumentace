@@ -1,5 +1,7 @@
 # Home Credit Online Calculator
 
+This guide applies to the current calculator version **v0.16**. For a list of changes, see [Calculator Versions](./release-notes).
+
 > This calculator variant can only be used by bound partners. For unbound partners ("referrers"), a standalone calculator variant is available - more info [here](/docs/documentation/dev-env#3-external-repayment-calculator-issued-by-home-credit)
 
 The calculator (whose code runs in the customer's browser) needs to obtain data about possible installments. It calls the corresponding Home Credit API endpoints via HTTP GET. These requests must contain an HTTP header with the appropriate API key.
